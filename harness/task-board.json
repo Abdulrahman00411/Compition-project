@@ -1,0 +1,13 @@
+{
+  "project": "web-security-competition",
+  "durationMinutes": 60,
+  "tasks": [
+    { "id": "T01", "priority": "P0", "name": "MongoDB container, seed/reset script", "files": "docker-compose.yml, shared/seed.js", "check": "npm run seed", "status": "done" },
+    { "id": "T02", "priority": "P0", "name": "Vulnerable portal: routes and V1-V5", "files": "vulnerable_app/, shared/", "check": "npm run validate", "status": "done" },
+    { "id": "T03", "priority": "P0", "name": "Testing tool: 5 modules, dashboard, export", "files": "pentest_tool/", "check": "npm run validate", "status": "done" },
+    { "id": "T04", "priority": "P0", "name": "Fixed portal: 5 remediations", "files": "fixed_app/", "check": "npm run validate", "status": "done" },
+    { "id": "T05", "priority": "P1", "name": "Before/after evidence and screenshots", "files": "evidence/", "check": "npm run screenshots", "status": "done" },
+    { "id": "T06", "priority": "P0", "name": "Manual browser confirmation of V1-V5 and one Network tab capture", "files": "evidence/manual/", "check": "owner", "status": "pending" },
+    { "id": "T07", "priority": "P2", "name": "README, evidence record, ZIP with TeamID", "files": "README.md, evidence/", "check": "npm run package", "status": "pending" }
+  ]
+}

@@ -1,0 +1,3 @@
+Automated headless Chrome check (2026-11-28T07:26:00.575Z)
+Page title after load: Directory search | Acme Employee Portal
+Injected script executed: false

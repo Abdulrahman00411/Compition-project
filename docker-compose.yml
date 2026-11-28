@@ -1,0 +1,17 @@
+name: websec
+services:
+  mongo:
+    image: mongo:7
+    pull_policy: never
+    container_name: websec-mongo
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+volumes:
+  mongo-data:

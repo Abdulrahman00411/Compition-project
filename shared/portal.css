@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@source "./*.jsx";
+@source "../vulnerable_app/*.jsx";
+@source "../fixed_app/*.jsx";

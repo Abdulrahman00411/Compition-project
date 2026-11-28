@@ -1,0 +1,120 @@
+[
+  {
+    "testId": "V1",
+    "name": "SQL injection",
+    "route": "POST /login",
+    "variant": "fixed",
+    "time": "2026-11-28T08:12:36.400Z",
+    "input": {
+      "username": "abdullah",
+      "password": "(dummy password, masked)",
+      "payload": "' OR '1'='1' -- "
+    },
+    "expected": "Injected input is rejected and creates no authenticated session; valid login still works.",
+    "observed": "Injected input rejected; dashboard redirects to login. Valid login works.",
+    "status": "NOT VULNERABLE",
+    "evidence": "POST /login 401, GET /dashboard 302",
+    "requests": [
+      "GET /login -> 200",
+      "POST /login -> 302 (Location: /dashboard)",
+      "GET /dashboard -> 200",
+      "POST /login -> 401",
+      "GET /dashboard -> 302 (Location: /login)",
+      "POST /login -> 401",
+      "GET /dashboard -> 302 (Location: /login)"
+    ]
+  },
+  {
+    "testId": "V2",
+    "name": "Authentication bypass",
+    "route": "POST /quick-login",
+    "variant": "fixed",
+    "time": "2026-11-28T08:12:36.474Z",
+    "input": {
+      "username": "abdullah",
+      "password": "(dummy password, masked)",
+      "target": "saim",
+      "badPassword": ""
+    },
+    "expected": "A missing or incorrect password never creates a session.",
+    "observed": "No session created. Valid login works.",
+    "status": "NOT VULNERABLE",
+    "evidence": "POST /quick-login 401, GET /dashboard 302",
+    "requests": [
+      "GET /login -> 200",
+      "POST /login -> 302 (Location: /dashboard)",
+      "GET /dashboard -> 200",
+      "POST /quick-login -> 401",
+      "GET /dashboard -> 302 (Location: /login)"
+    ]
+  },
+  {
+    "testId": "V3",
+    "name": "Privilege escalation",
+    "route": "GET /admin?role=",
+    "variant": "fixed",
+    "time": "2026-11-28T08:12:36.565Z",
+    "input": {
+      "username": "abdullah",
+      "password": "(dummy password, masked)",
+      "role": "admin",
+      "adminUsername": "admin",
+      "adminPassword": "(dummy password, masked)"
+    },
+    "expected": "A standard user is denied whatever role is supplied; the genuine admin still has access.",
+    "observed": "Supplied role ignored (403). Genuine admin still sees the panel.",
+    "status": "NOT VULNERABLE",
+    "evidence": "GET /admin?role 403, admin GET /admin 200",
+    "requests": [
+      "GET /login -> 200",
+      "POST /login -> 302 (Location: /dashboard)",
+      "GET /dashboard -> 200",
+      "GET /admin -> 403",
+      "GET /admin?role=admin -> 403",
+      "POST /login -> 302 (Location: /dashboard)",
+      "GET /dashboard -> 200",
+      "GET /admin -> 200"
+    ]
+  },
+  {
+    "testId": "V4",
+    "name": "IDOR / broken access control",
+    "route": "GET /profile/<id>",
+    "variant": "fixed",
+    "time": "2026-11-28T08:12:36.620Z",
+    "input": {
+      "username": "abdullah",
+      "password": "(dummy password, masked)",
+      "otherId": "2"
+    },
+    "expected": "User A cannot read User B's profile; their own profile still works.",
+    "observed": "Other user's profile denied (403). Own profile works.",
+    "status": "NOT VULNERABLE",
+    "evidence": "GET own 200, GET other 403",
+    "requests": [
+      "GET /login -> 200",
+      "POST /login -> 302 (Location: /dashboard)",
+      "GET /dashboard -> 200",
+      "GET /profile/1 -> 200",
+      "GET /profile/2 -> 403"
+    ]
+  },
+  {
+    "testId": "V5",
+    "name": "Reflected XSS",
+    "route": "GET /search?q=",
+    "variant": "fixed",
+    "time": "2026-11-28T08:12:36.629Z",
+    "input": {
+      "marker": "competition"
+    },
+    "expected": "The submitted marker is shown as escaped text, never interpreted as markup.",
+    "observed": "Marker reflected only as escaped text.",
+    "status": "NOT VULNERABLE",
+    "evidence": "&lt;i data-xss-probe=&quot;competition-2375bd&quot;&gt;probe&lt;/i&gt;",
+    "requests": [
+      "GET /login -> 200",
+      "GET /search?q=%3Ci%20data-xss-probe%3D%22competition-2375bd%22%3Eprobe%3C%2Fi%3E -> 200"
+    ]
+  }
+]

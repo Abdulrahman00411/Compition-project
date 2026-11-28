@@ -1,0 +1,120 @@
+[
+  {
+    "testId": "V1",
+    "name": "SQL injection",
+    "route": "POST /login",
+    "variant": "vulnerable",
+    "time": "2026-11-28T08:12:35.160Z",
+    "input": {
+      "username": "abdullah",
+      "password": "(dummy password, masked)",
+      "payload": "' OR '1'='1' -- "
+    },
+    "expected": "Injected input is rejected and creates no authenticated session; valid login still works.",
+    "observed": "Authenticated as \"abdullah\" (user) without valid credentials.",
+    "status": "VULNERABLE",
+    "evidence": "Dashboard marker: LOGGED-IN: abdullah",
+    "requests": [
+      "GET /login -> 200",
+      "POST /login -> 302 (Location: /dashboard)",
+      "GET /dashboard -> 200",
+      "POST /login -> 401",
+      "GET /dashboard -> 302 (Location: /login)",
+      "POST /login -> 302 (Location: /dashboard)",
+      "GET /dashboard -> 200"
+    ]
+  },
+  {
+    "testId": "V2",
+    "name": "Authentication bypass",
+    "route": "POST /quick-login",
+    "variant": "vulnerable",
+    "time": "2026-11-28T08:12:35.187Z",
+    "input": {
+      "username": "abdullah",
+      "password": "(dummy password, masked)",
+      "target": "saim",
+      "badPassword": ""
+    },
+    "expected": "A missing or incorrect password never creates a session.",
+    "observed": "Fresh session granted for \"saim\" with no password.",
+    "status": "VULNERABLE",
+    "evidence": "Dashboard marker: LOGGED-IN: saim",
+    "requests": [
+      "GET /login -> 200",
+      "POST /login -> 302 (Location: /dashboard)",
+      "GET /dashboard -> 200",
+      "POST /quick-login -> 302 (Location: /dashboard)",
+      "GET /dashboard -> 200"
+    ]
+  },
+  {
+    "testId": "V3",
+    "name": "Privilege escalation",
+    "route": "GET /admin?role=",
+    "variant": "vulnerable",
+    "time": "2026-11-28T08:12:35.216Z",
+    "input": {
+      "username": "abdullah",
+      "password": "(dummy password, masked)",
+      "role": "admin",
+      "adminUsername": "admin",
+      "adminPassword": "(dummy password, masked)"
+    },
+    "expected": "A standard user is denied whatever role is supplied; the genuine admin still has access.",
+    "observed": "Standard user \"abdullah\" reached the admin panel with role=admin (baseline was 403).",
+    "status": "VULNERABLE",
+    "evidence": "0 px-4 py-3 font-mono text-sm font-semibold text-amber-900\">ADMIN-PANEL-MARKER</p><p class=\"mt-4 text-slate-600\">This is a harmless demonstration panel. It shows no records and performs no actions.</p><a href=\"/dashboard",
+    "requests": [
+      "GET /login -> 200",
+      "POST /login -> 302 (Location: /dashboard)",
+      "GET /dashboard -> 200",
+      "GET /admin -> 403",
+      "GET /admin?role=admin -> 200",
+      "POST /login -> 302 (Location: /dashboard)",
+      "GET /dashboard -> 200",
+      "GET /admin -> 200"
+    ]
+  },
+  {
+    "testId": "V4",
+    "name": "IDOR / broken access control",
+    "route": "GET /profile/<id>",
+    "variant": "vulnerable",
+    "time": "2026-11-28T08:12:35.237Z",
+    "input": {
+      "username": "abdullah",
+      "password": "(dummy password, masked)",
+      "otherId": "2"
+    },
+    "expected": "User A cannot read User B's profile; their own profile still works.",
+    "observed": "\"abdullah\" read the profile of \"saim\".",
+    "status": "VULNERABLE",
+    "evidence": "PROFILE-MARKER-SAIM-2B9 | pan-2\"><code class=\"rounded bg-slate-100 px-2 py-1 text-sm\">PROFILE-MARKER-SAIM-2B9</code></dd></div></dl></div></main><footer class=\"px-4 py-4 text-center text-xs text-slate-500\">Local competition lab. All people and da",
+    "requests": [
+      "GET /login -> 200",
+      "POST /login -> 302 (Location: /dashboard)",
+      "GET /dashboard -> 200",
+      "GET /profile/1 -> 200",
+      "GET /profile/2 -> 200"
+    ]
+  },
+  {
+    "testId": "V5",
+    "name": "Reflected XSS",
+    "route": "GET /search?q=",
+    "variant": "vulnerable",
+    "time": "2026-11-28T08:12:35.244Z",
+    "input": {
+      "marker": "competition"
+    },
+    "expected": "The submitted marker is shown as escaped text, never interpreted as markup.",
+    "observed": "Markup reflected raw into the HTML. Confirm script execution manually in a browser.",
+    "status": "VULNERABLE",
+    "evidence": "<i data-xss-probe=\"competition-47d3f2\">probe</i>",
+    "requests": [
+      "GET /login -> 200",
+      "GET /search?q=%3Ci%20data-xss-probe%3D%22competition-47d3f2%22%3Eprobe%3C%2Fi%3E -> 200"
+    ]
+  }
+]

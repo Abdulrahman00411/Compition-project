@@ -1,0 +1,37 @@
+{
+  "name": "websecurity-competition",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:up": "docker compose up -d --wait mongo",
+    "db:down": "docker compose stop mongo",
+    "seed": "node shared/seed.js",
+    "build:css": "tailwindcss -i shared/portal.css -o shared/public/portal.css --minify",
+    "build:tool": "vite build --config pentest_tool/vite.config.js",
+    "build": "npm run build:css && npm run build:tool",
+    "start:vulnerable": "node --import tsx vulnerable_app/server.jsx",
+    "start:fixed": "node --import tsx fixed_app/server.jsx",
+    "start:tool": "node pentest_tool/server/index.js",
+    "validate": "node harness/validate.js",
+    "screenshots": "node --experimental-websocket scripts/screenshots.js",
+    "package": "bash scripts/package.sh"
+  },
+  "dependencies": {
+    "axios": "^1.21.1",
+    "better-sqlite3": "^12.11.1",
+    "connect-mongo": "^6.0.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "mongoose": "^9.13.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
+  }
+}

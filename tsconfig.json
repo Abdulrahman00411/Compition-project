@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "jsx": "react-jsx", "allowJs": true, "module": "esnext", "moduleResolution": "bundler" },
+  "include": ["shared", "vulnerable_app", "fixed_app"]
+}

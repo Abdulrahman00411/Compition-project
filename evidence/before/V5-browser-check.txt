@@ -1,0 +1,3 @@
+Automated headless Chrome check (2026-11-28T07:25:51.488Z)
+Page title after load: XSS-DEMO
+Injected script executed: true

@@ -1,0 +1,229 @@
+{
+  "time": "2026-11-28T08:12:36.861Z",
+  "passed": 37,
+  "failed": 0,
+  "checks": [
+    {
+      "variant": "vulnerable",
+      "name": "valid login works: abdullah",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "vulnerable",
+      "name": "valid login works: saim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "vulnerable",
+      "name": "valid login works: admin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "vulnerable",
+      "name": "invalid password fails on /login",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "vulnerable",
+      "name": "anonymous is redirected from /dashboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "vulnerable",
+      "name": "anonymous is redirected from /admin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "vulnerable",
+      "name": "anonymous is redirected from /profile/1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "vulnerable",
+      "name": "standard user is denied /admin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "vulnerable",
+      "name": "own profile works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "vulnerable",
+      "name": "plain search works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "vulnerable",
+      "name": "logout clears the session",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "vulnerable",
+      "name": "admin reaches admin panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "vulnerable",
+      "name": "V1 reports VULNERABLE",
+      "ok": true,
+      "detail": "VULNERABLE: Authenticated as \"abdullah\" (user) without valid credentials."
+    },
+    {
+      "variant": "vulnerable",
+      "name": "V2 reports VULNERABLE",
+      "ok": true,
+      "detail": "VULNERABLE: Fresh session granted for \"saim\" with no password."
+    },
+    {
+      "variant": "vulnerable",
+      "name": "V3 reports VULNERABLE",
+      "ok": true,
+      "detail": "VULNERABLE: Standard user \"abdullah\" reached the admin panel with role=admin (baseline was 403)."
+    },
+    {
+      "variant": "vulnerable",
+      "name": "V4 reports VULNERABLE",
+      "ok": true,
+      "detail": "VULNERABLE: \"abdullah\" read the profile of \"saim\"."
+    },
+    {
+      "variant": "vulnerable",
+      "name": "V5 reports VULNERABLE",
+      "ok": true,
+      "detail": "VULNERABLE: Markup reflected raw into the HTML. Confirm script execution manually in a browser."
+    },
+    {
+      "variant": "fixed",
+      "name": "valid login works: abdullah",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "fixed",
+      "name": "valid login works: saim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "fixed",
+      "name": "valid login works: admin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "fixed",
+      "name": "invalid password fails on /login",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "fixed",
+      "name": "anonymous is redirected from /dashboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "fixed",
+      "name": "anonymous is redirected from /admin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "fixed",
+      "name": "anonymous is redirected from /profile/1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "fixed",
+      "name": "standard user is denied /admin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "fixed",
+      "name": "own profile works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "fixed",
+      "name": "plain search works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "fixed",
+      "name": "logout clears the session",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "fixed",
+      "name": "admin reaches admin panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "fixed",
+      "name": "admin may read another profile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "fixed",
+      "name": "quick-login works with correct password",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "variant": "fixed",
+      "name": "V1 reports NOT VULNERABLE",
+      "ok": true,
+      "detail": "NOT VULNERABLE: Injected input rejected; dashboard redirects to login. Valid login works."
+    },
+    {
+      "variant": "fixed",
+      "name": "V2 reports NOT VULNERABLE",
+      "ok": true,
+      "detail": "NOT VULNERABLE: No session created. Valid login works."
+    },
+    {
+      "variant": "fixed",
+      "name": "V3 reports NOT VULNERABLE",
+      "ok": true,
+      "detail": "NOT VULNERABLE: Supplied role ignored (403). Genuine admin still sees the panel."
+    },
+    {
+      "variant": "fixed",
+      "name": "V4 reports NOT VULNERABLE",
+      "ok": true,
+      "detail": "NOT VULNERABLE: Other user's profile denied (403). Own profile works."
+    },
+    {
+      "variant": "fixed",
+      "name": "V5 reports NOT VULNERABLE",
+      "ok": true,
+      "detail": "NOT VULNERABLE: Marker reflected only as escaped text."
+    },
+    {
+      "variant": "no target",
+      "name": "all modules report INCONCLUSIVE/ERROR",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
